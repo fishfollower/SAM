@@ -332,7 +332,7 @@ setup.sam.data <- function(fleets=NULL, surveys=NULL, residual.fleets=NULL,
     aux<-as.vector(m)
     dat<<-rbind(dat,data.frame(year,fleet,age,aux))
     if("weight"%in%names(attributes(m))){
-      weight<<-c(weight,as.vector(attr(m,"weight")))
+      weight<<-c(weight,as.vector(as.matrix(attr(m,"weight"))))
     }else{
       if("cov"%in%names(attributes(m))){
         weigthTmp = do.call(rbind,lapply(attr(m,"cov"),diag))
